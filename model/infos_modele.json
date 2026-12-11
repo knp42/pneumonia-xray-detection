@@ -1,0 +1,41 @@
+{
+  "architecture": "densenet121",
+  "classes": [
+    "normal",
+    "pneumonie"
+  ],
+  "img_size": 224,
+  "moyenne": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "ecart": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "seuil": 0.46303480863571167,
+  "resultats_test": [
+    {
+      "Évaluation": "Test, seuil 0,5",
+      "Seuil": 0.5,
+      "Sensibilité": 0.936,
+      "Spécificité": 0.961,
+      "Exactitude": 0.944,
+      "AUC": 0.992,
+      "Pneumonies ratées (FN)": 36,
+      "Fausses alertes (FP)": 10
+    },
+    {
+      "Évaluation": "Test, seuil ajusté",
+      "Seuil": 0.463,
+      "Sensibilité": 0.938,
+      "Spécificité": 0.953,
+      "Exactitude": 0.943,
+      "AUC": 0.992,
+      "Pneumonies ratées (FN)": 35,
+      "Fausses alertes (FP)": 12
+    }
+  ]
+}
