@@ -68,6 +68,8 @@ Un réseau de neurones convolutif (**DenseNet121**) détecte la **pneumonie** su
 
 **Choix retenu** : l'application en ligne utilise la **v2** (meilleure AUC, moins de fausses alertes, application plus légère). La v3 resterait préférable pour un usage de **dépistage**, où rater une pneumonie coûte plus cher qu'une fausse alerte.
 
+📄 **Détail complet de l'expérience v3** (méthode, entraînement, choix du seuil, limites, reproduction) : [docs/experience_v3.md](docs/experience_v3.md)
+
 ## 📁 Structure
 
 ```
