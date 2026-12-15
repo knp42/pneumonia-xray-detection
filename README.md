@@ -1,5 +1,7 @@
 # 🫁 Détection de la pneumonie sur radiographies thoraciques (Deep Learning + Grad-CAM)
 
+[![Tests de l'application](https://github.com/knp42/pneumonia-xray-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/knp42/pneumonia-xray-detection/actions/workflows/ci.yml)
+
 Un réseau de neurones convolutif (**DenseNet121**) détecte la **pneumonie** sur des radiographies thoraciques pédiatriques, et une carte **Grad-CAM** montre quelles zones de l'image ont guidé sa décision. Une application web **Streamlit** permet de l'utiliser sans écrire de code : on dépose une radio, on obtient le verdict.
 
 ## 🌐 Démo en ligne
@@ -93,3 +95,23 @@ streamlit run app.py
 ## 👩‍💻 Auteure
 
 **Paulareine Kenfack**, data scientist, titulaire d'un master en biochimie clinique.
+
+
+## ✅ Intégration continue (GitHub Actions)
+
+À chaque modification poussée sur GitHub, le pipeline `.github/workflows/ci.yml` lance les tests de `tests/test_app.py` :
+
+- le fichier `model/infos_modele.json` est cohérent (seuil, taille d'image, AUC ≥ 0,98) ;
+- le modèle se charge correctement ;
+- une radio de pneumonie est bien détectée et une radio normale bien reconnue (`tests/images/`) ;
+- la carte Grad-CAM est valide ;
+- l'interface Streamlit démarre sans erreur.
+
+Si un changement casse le modèle ou l'application, le badge passe au rouge.
+
+Lancer les tests en local :
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
